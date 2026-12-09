@@ -178,3 +178,11 @@ The onboarding copy works the same way. Write a `CmsOnboardingContentRepository`
 - **Result summary.** The brief asks for a summary of the user's input, which is not in the Step 5 frame. It is shown as a small card under the message, styled with the same tokens.
 - **Results "Continue".** The design has no next screen, so it returns to the homepage. The answers stay stored until "Start over" is pressed.
 - **Browser chrome in Figma.** The status bar, Safari URL bar and keyboard in the frames are device mockups and are not part of the app.
+
+## How this project was built
+
+I built this project with help from [Claude Code](https://claude.com/claude-code), Anthropic's coding agent, running Claude Opus 5.5. That is why Claude shows up as a co-author on the commits and as a contributor on GitHub.
+
+I set the direction: the stack, the Clean Architecture (based on my earlier Flowca project), mobile as the primary target, and every design call. I also reviewed each screen against the Figma frames and checked disputed values in Figma by hand. Claude Code did most of the hands-on work. It read the brief and the Figma file, wrote the code, tests and docs, checked the result with builds, screenshots and accessibility scans, and deployed to Vercel.
+
+[`AGENTS.md`](AGENTS.md) covers the split in more detail, along with the rules anyone continuing the work should follow.
