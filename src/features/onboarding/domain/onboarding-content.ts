@@ -8,6 +8,8 @@ export type Opinion = {
 export type WalkthroughSlide = {
   id: string;
   text: string;
+  /** Closing words of `text` that Figma sets larger (1.5x the body size), e.g. "your turn." */
+  emphasis?: string;
 };
 
 export type HomeContent = {

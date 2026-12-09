@@ -46,6 +46,7 @@
   --text-body: 16px;
   --text-prompt: 19px;
   --text-h4: 22px;
+  --text-h4-emphasis: calc(var(--text-h4) * 1.5);
   --text-h2: 28px;
 
   --leading-display: 1.2;

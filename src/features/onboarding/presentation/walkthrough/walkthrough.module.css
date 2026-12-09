@@ -53,6 +53,13 @@
   opacity: 0.5;
 }
 
+/* Figma sets the closing words of slide 1 at 33px (1.5x H4), same line height and tracking. */
+.emphasis {
+  font-size: var(--text-h4-emphasis);
+  /* Re-declared so the em value resolves against 33px (0.33px), not the paragraph's 22px. */
+  letter-spacing: var(--tracking-display);
+}
+
 .actions {
   display: flex;
   flex: 1;
