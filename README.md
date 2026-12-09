@@ -44,26 +44,49 @@ The header's back button goes one step back (slide, question or page). The refre
 
 ## Architecture
 
-The structure follows a feature-based Clean Architecture. Next.js lives at the edge (`src/app`); the rules live in feature modules whose dependencies point inward.
+The app uses **Clean Architecture**, organised by feature. This is a frontend-only test, but the code is written so a real backend can be added later without rewriting the screens.
+
+The idea is simple. The screens and the business rules never know where the data comes from. They talk to a small interface (a **port**), and a separate class (an **adapter**) does the actual reading and writing. Today the adapters return static copy and use `sessionStorage`. When an API exists, we write a new adapter and switch to it in one file.
+
+### Layers
+
+Each feature folder has the same layers. Dependencies only point inward, from the outer layers to the domain:
+
+```
+presentation  ->  application  ->  domain
+                       |
+                     ports  <-  infrastructure (adapters)
+```
+
+| Layer            | What it holds                                                                  | Example                                               |
+| ---------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `domain`         | Types and business rules. Plain TypeScript, no React, Next.js or browser APIs. | `Respondent`, `validateField`, `createRespondent`     |
+| `ports`          | Interfaces that describe what the feature needs from the outside world.        | `RespondentRepository`, `OnboardingContentRepository` |
+| `application`    | Use cases. They apply the domain rules and call a port.                        | `submitRespondent`, `getWalkthroughSlides`            |
+| `infrastructure` | Adapters that implement a port with a concrete technology.                     | `SessionStorageRespondentRepository`                  |
+| `presentation`   | React screens, components and hooks. They only call use cases.                 | `RespondentFormScreen`, `WalkthroughScreen`           |
+| `composition.ts` | The one place that decides which adapter is used.                              | `getRespondentRepository()`                           |
+
+`src/app` only holds routing: layouts, metadata and pages that load data through a use case and render a screen. `src/shared` holds reusable UI components, design tokens and helpers that are not tied to one feature.
 
 ```
 src/
-  app/                      Routes only: layout, metadata, page composition
+  app/                      Routes: layout, metadata, page composition
   features/
     onboarding/             Homepage and walkthrough copy
-      domain/               Types (Opinion, WalkthroughSlide, HomeContent)
-      ports/                OnboardingContentRepository (contract)
+      domain/               Opinion, WalkthroughSlide, HomeContent
+      ports/                OnboardingContentRepository
       application/          getHomeContent, getWalkthroughSlides
-      infrastructure/       StaticOnboardingContentRepository (today's adapter)
+      infrastructure/       StaticOnboardingContentRepository (current adapter)
       presentation/         HomeScreen, OpinionCloud, WalkthroughScreen, RevealText
-      composition.ts        Picks the adapter (server only)
+      composition.ts        Chooses the adapter (server side)
     respondent/             The person filling in the form
-      domain/               Respondent + validation rules (pure, tested)
-      ports/                RespondentRepository (async contract)
-      application/          submitRespondent, getRespondent, resetRespondent (tested)
-      infrastructure/       sessionStorage and in-memory adapters
+      domain/               Respondent and its validation rules (unit tested)
+      ports/                RespondentRepository
+      application/          submitRespondent, getRespondent, resetRespondent (unit tested)
+      infrastructure/       SessionStorage and InMemory adapters
       presentation/         RespondentFormScreen, ResultScreen, hooks
-      composition.ts        Picks the adapter (browser)
+      composition.ts        Chooses the adapter (browser side)
   shared/
     ui/                     Button, IconButton, Logo, AppHeader, Screen, TextInput,
                             InputSubmitButton, PaginationDots, LottiePlayer
@@ -71,19 +94,64 @@ src/
     lib/, hooks/, providers/, config/, kernel/, assets/fonts/
 ```
 
-Rules that hold everywhere:
+### How data flows today
 
-- `domain` imports nothing from React, Next.js or the browser.
-- `application` only knows the domain and its own ports.
-- Screens call use cases; they never touch `sessionStorage` directly.
-- Swapping a data source only touches `composition.ts`.
+When the user submits the email step on `/form`:
 
-### Adding a real API later
+1. `RespondentFormScreen` calls `submitRespondent(repository, values)`.
+2. The use case validates the values with the domain rules in `domain/respondent.ts`.
+3. If they are valid, it calls `repository.save(...)` on the `RespondentRepository` port.
+4. `composition.ts` has supplied `SessionStorageRespondentRepository`, which writes the answers to `sessionStorage`.
+5. `/result` reads them back through `getRespondent(repository)`.
 
-1. Write an adapter, for example `HttpRespondentRepository implements RespondentRepository`, that calls the endpoint with `fetch`.
-2. Return it from `features/respondent/composition.ts`.
+The homepage and walkthrough copy follows the same path on the server: the page calls `getHomeContent(...)` or `getWalkthroughSlides(...)`, and `StaticOnboardingContentRepository` returns the copy from the Figma design.
 
-The form, the result page and the tests stay as they are, because the port is already async. The onboarding copy works the same way: write a CMS or HTTP adapter for `OnboardingContentRepository` and return it from `features/onboarding/composition.ts`. Pages already `await` the use cases on the server.
+### Switching to a real API
+
+Because every port is already asynchronous (it returns a `Promise`), an API adapter fits in without changing any caller. For example, to save answers to a backend:
+
+**1. Write the adapter** in `features/respondent/infrastructure/`:
+
+```ts
+export class HttpRespondentRepository implements RespondentRepository {
+  constructor(private readonly baseUrl: string) {}
+
+  async save(respondent: Respondent): Promise<void> {
+    const response = await fetch(`${this.baseUrl}/respondents`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(respondent),
+    });
+    if (!response.ok) throw new Error("Could not save your answers.");
+  }
+
+  async load(): Promise<Respondent | null> {
+    const response = await fetch(`${this.baseUrl}/respondents/me`);
+    return response.ok ? response.json() : null;
+  }
+
+  async clear(): Promise<void> {
+    await fetch(`${this.baseUrl}/respondents/me`, { method: "DELETE" });
+  }
+}
+```
+
+**2. Switch to it** in `features/respondent/composition.ts`:
+
+```ts
+repository ??= new HttpRespondentRepository(process.env.NEXT_PUBLIC_API_URL!);
+```
+
+Nothing else changes. The form screen, the result screen, the validation rules, the use cases and their tests all keep working, because they only depend on the `RespondentRepository` interface. A failed request is already handled: `submitRespondent` returns a `storage` error, and the form shows "We couldn’t save your answers. Please try again."
+
+The onboarding copy works the same way. Write a `CmsOnboardingContentRepository` (or an HTTP one) that implements `OnboardingContentRepository`, and return it from `features/onboarding/composition.ts`. The pages already `await` the use cases on the server, so the copy can come from a CMS without touching the screens.
+
+### Rules the codebase follows
+
+- `domain` imports nothing from React, Next.js or the browser, so the rules can be tested on their own.
+- `application` only knows the domain and its own ports, never a concrete adapter.
+- Screens call use cases. They never call `fetch` or `sessionStorage` directly.
+- Changing a data source only touches `infrastructure/` (the new adapter) and `composition.ts` (the switch).
 
 ## Styling
 
