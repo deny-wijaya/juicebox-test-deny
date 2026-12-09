@@ -22,7 +22,6 @@ const WALKTHROUGH_SLIDES: WalkthroughSlide[] = [
   {
     id: "listened",
     text: "Professionals around the world shared how they feel about technology and I’ve listened. Now it’s your turn.",
-    emphasis: "your turn.",
   },
   {
     id: "questions",

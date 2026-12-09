@@ -129,7 +129,7 @@ export function WalkthroughScreen({ slides }: { slides: WalkthroughSlide[] }) {
         <Suspense
           fallback={
             <div className={styles.slide}>
-              <RevealText text={slides[0].text} emphasis={slides[0].emphasis} />
+              <RevealText text={slides[0].text} />
             </div>
           }
         >
@@ -151,7 +151,7 @@ export function WalkthroughScreen({ slides }: { slides: WalkthroughSlide[] }) {
           >
             {slides.map((slide, index) => (
               <SwiperSlide key={slide.id} className={styles.slide} data-slide-index={index}>
-                <RevealText text={slide.text} emphasis={slide.emphasis} />
+                <RevealText text={slide.text} />
               </SwiperSlide>
             ))}
           </Swiper>
