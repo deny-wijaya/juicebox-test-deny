@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <!-- "jb" taken from the juicebox wordmark (logo parts 7, 8 and 9), on the app background colour -->
-  <rect width="40" height="40" rx="10" fill="#0C0D10"/>
-  <g transform="translate(8.28 7) scale(0.8966)" fill="#FAFAFA">
+  <!-- "jb" taken from the juicebox wordmark (logo parts 7, 8 and 9), black on white -->
+  <rect width="40" height="40" rx="10" fill="#FAFAFA"/>
+  <g transform="translate(8.28 7) scale(0.8966)" fill="#0C0D10">
     <g transform="translate(0 8.18)">
       <path d="M0.650852 4.45322H2.63595V15.5539C2.63595 16.1375 2.34307 16.3645 1.46442 16.3645H0V20.8177H2.4407C4.55596 20.8177 7.85362 20.688 7.85362 16.959V0H0.650852V4.45322Z"/>
     </g>
