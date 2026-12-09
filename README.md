@@ -2,6 +2,8 @@
 
 A mobile-first Next.js app built from the Juicebox Figma file: a homepage with a Lottie intro, a Swiper walkthrough, a two-step form and a result page.
 
+**Live demo:** https://juicebox-test-deny.vercel.app (best viewed on a phone or in a mobile viewport).
+
 ## Run it locally
 
 Requirements: Node.js 22 or later (developed on Node 26) and npm.
