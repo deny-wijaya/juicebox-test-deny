@@ -1,0 +1,96 @@
+/*
+ * Design tokens taken from the Figma variables of the Juicebox test design.
+ * Every component reads these variables, so a theme change only touches this file.
+ */
+:root {
+  /* Colour: surfaces */
+  --color-bg: #0c0d10;
+  --color-bg-glow-1: #222737;
+  --color-bg-glow-2: #171a24;
+  --color-surface-glass: rgba(255, 255, 255, 0.05);
+  --color-surface-ring: rgba(255, 255, 255, 0.1);
+  --color-surface-medium: rgba(255, 255, 255, 0.6);
+
+  /* Colour: text */
+  --color-text-light: #fafafa;
+  --color-text-dark: #0c0d10;
+  --color-text-muted: rgba(250, 250, 250, 0.5);
+  --color-text-caption: rgba(255, 255, 255, 0.6);
+  --color-text-error: #ff9b9b;
+
+  /* Colour: brand */
+  --color-brand-primary-light: #cdaaff;
+  --color-brand-accent: #b488f2;
+  --color-brand-gradient-1: #fabbff;
+  --color-brand-gradient-2: #b179ff;
+  --color-brand-gradient-3: #6dddff;
+  --color-action: #fafafa;
+  --gradient-brand: linear-gradient(
+    90deg,
+    var(--color-brand-gradient-1) 0%,
+    var(--color-brand-gradient-2) 35%,
+    var(--color-brand-gradient-3) 83%
+  );
+
+  /* Colour: lines and states */
+  --color-line-medium: rgba(255, 255, 255, 0.6);
+  --color-line-subtle: rgba(255, 255, 255, 0.15);
+  --color-dot-inactive: rgba(255, 255, 255, 0.25);
+  --color-focus: #cdaaff;
+
+  /* Typography */
+  --font-display: var(--font-bagoss), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-sohne), "Helvetica Neue", Arial, sans-serif;
+
+  --text-caption: 12px;
+  --text-body: 16px;
+  --text-prompt: 19px;
+  --text-h4: 22px;
+  --text-h2: 28px;
+
+  --leading-display: 1.2;
+  --leading-h4: 1.25;
+  --leading-body: 1.35;
+
+  --tracking-display: 0.01em;
+  --tracking-body: 0.02em;
+
+  /* Spacing */
+  --space-3xs: 8px;
+  --space-2xs: 12px;
+  --space-xs: 16px;
+  --space-page-x: 20px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-2xl: 48px;
+
+  /* Radius */
+  --radius-button: 19px;
+  --radius-input: 18px;
+  --radius-pill: 200px;
+
+  /* Sizing */
+  --size-control: 60px;
+  --size-icon-button: 46px;
+  --size-icon: 20px;
+  --size-header: 86px;
+  --page-max-width: 480px;
+
+  /* Effects */
+  --blur-glass: 60px;
+  --shadow-glass: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --ring-light-button: 0 0 0 8px var(--color-surface-ring);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-h2: 34px;
+    --text-h4: 24px;
+    --text-prompt: 21px;
+  }
+}

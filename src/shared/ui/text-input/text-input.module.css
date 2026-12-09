@@ -1,0 +1,66 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3xs);
+  height: var(--size-control);
+  padding: 0 var(--space-2xs);
+  border: 1px solid var(--color-line-medium);
+  border-radius: var(--radius-input);
+  transition: border-color var(--duration-base) var(--ease-out);
+}
+
+.field:focus-within {
+  border-color: var(--color-text-light);
+  box-shadow: 0 0 0 3px rgba(205, 170, 255, 0.3);
+}
+
+.invalid,
+.invalid:focus-within {
+  border-color: var(--color-text-error);
+  box-shadow: 0 0 0 3px rgba(255, 155, 155, 0.2);
+}
+
+.input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: none;
+  /* Focus is shown on the whole field (see .field:focus-within) */
+  outline: none;
+  color: var(--color-text-light);
+  caret-color: var(--color-brand-gradient-3);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+}
+
+.input::placeholder {
+  color: var(--color-text-caption);
+  opacity: 1;
+}
+
+/* Positioned below the field so showing an error never shifts the layout */
+.error {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  padding: 0 var(--space-2xs);
+  color: var(--color-text-error);
+  font-size: var(--text-caption);
+  line-height: var(--leading-body);
+}
+
+.error:empty {
+  visibility: hidden;
+}

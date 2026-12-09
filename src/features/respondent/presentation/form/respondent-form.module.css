@@ -1,0 +1,57 @@
+.form {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+/* Figma "AI Talks": 24px vertical padding, 32px gap between icon and question */
+.prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-md) var(--space-page-x);
+}
+
+/* 29 x 31 hexagon slot from Figma. The Lottie canvas has a little padding around the shape. */
+.promptIcon {
+  position: relative;
+  width: 29px;
+  height: 31px;
+}
+
+.promptLottie {
+  position: absolute;
+  inset: -2px -3px;
+  width: auto;
+  height: auto;
+}
+
+.promptPoster {
+  transform: rotate(180deg);
+}
+
+.promptText {
+  width: 100%;
+  font-family: var(--font-display);
+  font-size: var(--text-prompt);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-align: center;
+  color: var(--color-text-light);
+}
+
+/* Input sits at the bottom of the screen, right above the on-screen keyboard */
+.inputArea {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: var(--space-md) var(--space-page-x);
+  padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .inputArea {
+    padding-bottom: var(--space-2xl);
+  }
+}

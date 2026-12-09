@@ -1,0 +1,68 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  width: 100%;
+  height: var(--size-control);
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-button);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+/* Purple filled button: homepage "Get a reality check" */
+.primary {
+  background-color: var(--color-brand-primary-light);
+  color: var(--color-text-dark);
+}
+
+.primary:hover {
+  background-color: #d9bfff;
+}
+
+/* Transparent button with a light stroke: walkthrough "Continue" */
+.outline {
+  border-color: var(--color-line-medium);
+  color: var(--color-text-light);
+}
+
+.outline:hover {
+  background-color: var(--color-surface-glass);
+  border-color: var(--color-text-light);
+}
+
+/* White button with an 8px translucent ring: "Get started", result "Continue" */
+.light {
+  background-color: var(--color-action);
+  color: var(--color-text-dark);
+  box-shadow: var(--ring-light-button);
+}
+
+.light:hover {
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.18);
+}
+
+.light:focus-visible {
+  outline-offset: 10px;
+}

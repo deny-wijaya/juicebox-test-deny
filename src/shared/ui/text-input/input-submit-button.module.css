@@ -1,0 +1,30 @@
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 31px;
+  height: 31px;
+  padding-left: 1px;
+  border-radius: 27px;
+  background-color: var(--color-brand-primary-light);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.submit:active {
+  transform: scale(0.92);
+}
+
+.submit:not(.inactive) img {
+  filter: brightness(0);
+}
+
+/* Figma state while the field is empty: medium surface at 50% opacity */
+.inactive {
+  background-color: var(--color-surface-medium);
+  opacity: 0.5;
+  cursor: default;
+}

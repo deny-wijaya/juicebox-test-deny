@@ -1,0 +1,103 @@
+/* Orb area of the Figma frame: 28px padding + 290px orb + 28px padding */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 346px;
+}
+
+.orb {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: 274px;
+  height: 290px;
+  margin-left: -137px;
+}
+
+.orbVisual {
+  width: 100%;
+  height: 100%;
+}
+
+/* The Figma asset is exported upside down and rotated 180° in the design */
+.orbImage {
+  width: 100%;
+  height: 100%;
+  transform: rotate(180deg);
+}
+
+/* Lottie hexagon shown in the middle of the orb during the intro */
+.introLottie {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+}
+
+.opinions {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.opinion {
+  position: absolute;
+  top: var(--top);
+  left: var(--x);
+  width: var(--width);
+  max-width: calc(100% - 2 * var(--space-page-x));
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  color: var(--color-text-light);
+  white-space: normal;
+}
+
+.opinionCentered {
+  translate: -50% 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Figma: the headline block overlaps the bottom of the orb area by 21px */
+.headline {
+  position: relative;
+  margin-top: -21px;
+  padding: var(--space-md) 22px;
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-align: center;
+  color: var(--color-text-light);
+}
+
+.highlight {
+  background-image: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cta {
+  display: flex;
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    height: 400px;
+  }
+
+  .orb {
+    top: 32px;
+    width: 320px;
+    height: 339px;
+    margin-left: -160px;
+  }
+}

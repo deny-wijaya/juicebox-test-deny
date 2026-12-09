@@ -1,0 +1,30 @@
+.player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.poster,
+.canvas {
+  position: absolute;
+  inset: 0;
+  transition: opacity 400ms var(--ease-out);
+}
+
+.poster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.posterHidden {
+  opacity: 0;
+}
+
+.canvas {
+  opacity: 0;
+}
+
+.canvasReady {
+  opacity: 1;
+}

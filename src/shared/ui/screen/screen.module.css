@@ -1,0 +1,71 @@
+.screen {
+  --glow-width: 369px;
+  --glow-height: 498px;
+  --glow-y: 29px;
+
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+  background-image: radial-gradient(
+    var(--glow-width) var(--glow-height) at 50% var(--glow-y),
+    var(--color-bg-glow-1) 0%,
+    var(--color-bg-glow-2) 50%,
+    var(--color-bg) 100%
+  );
+  background-repeat: no-repeat;
+  overflow-x: clip;
+}
+
+/* Glow centred behind the walkthrough orb (Figma radius 202 x 273 at y 253) */
+.glow-orb {
+  --glow-width: 202px;
+  --glow-height: 274px;
+  --glow-y: 254px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--page-max-width);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-top: env(safe-area-inset-top);
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  gap: var(--space-2xs);
+  padding: var(--space-md) var(--space-page-x);
+  padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .screen {
+    --glow-width: 720px;
+    --glow-height: 620px;
+  }
+
+  .glow-orb {
+    --glow-width: 420px;
+    --glow-height: 420px;
+  }
+
+  .column {
+    padding-top: var(--space-md);
+  }
+
+  .footer {
+    padding-bottom: var(--space-2xl);
+  }
+}
