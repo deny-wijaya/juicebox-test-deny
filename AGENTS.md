@@ -2,6 +2,26 @@
 
 A mobile-first Next.js app built from the Juicebox Figma file: homepage (`/`), walkthrough (`/walkthrough`), two-step form (`/form`) and result page (`/result`). It is frontend only today, but it is structured so a real API can replace the local data sources later. See `README.md` for the full write-up.
 
+## How this project was built
+
+Deny Wijaya built this project with help from [Claude Code](https://claude.com/claude-code), Anthropic's coding agent, running Claude Opus 5.5. Commits that Claude helped write carry a `Co-Authored-By: Claude` trailer, which is why Claude appears as a contributor on GitHub.
+
+Deny set the direction and made the decisions:
+
+- Chose the stack and the feature-based Clean Architecture, based on the earlier Flowca project.
+- Set mobile as the primary target, with desktop adapting to it.
+- Reviewed every screen against the Figma frames and checked disputed values in Figma by hand. For example, Figma's exported data gave "your turn." on walkthrough slide 1 a size of 33px, but the frame uses 22px, so 22px stayed.
+- Approved each push, the history rewrite for the commit email, and the Vercel deployment.
+
+Claude Code did most of the hands-on work:
+
+- Read the brief, the Figma file (through the Figma MCP server), the fonts and the Lottie file.
+- Wrote the code: design tokens, shared UI components, the `onboarding` and `respondent` features, animations, tests and docs.
+- Checked its own work with type checks, lint, unit tests, production builds, Playwright screenshots at 390px, 375px and 1440px, and axe-core accessibility scans.
+- Deployed to Vercel and verified the live site.
+
+Anyone continuing this work, human or agent, should follow the same split. Read the Figma frame before changing UI. Ask before adding elements the frames do not contain. When Figma's exported data and the rendered frame disagree, ask someone to check in Figma instead of picking one.
+
 ## Commands
 
 | Command             | Use it to                                      |
